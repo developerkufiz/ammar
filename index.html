@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ammar Danial — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --card: #16161f;
+    --border: #2a2a3a;
+    --accent: #e8c97e;
+    --accent2: #7eb8e8;
+    --text: #f0ede8;
+    --muted: #7a7a8a;
+    --tag-bg: #1e1e2e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,201,126,0.12) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(126,184,232,0.08) 0%, transparent 70%);
+    bottom: 50px;
+    left: -50px;
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 90px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+
+  .hero-name span {
+    display: block;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-role {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.5s;
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.65s;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-item:hover { color: var(--accent); }
+
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.8s;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* HERO RIGHT */
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 80px 80px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .profile-frame {
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 0.4s;
+  }
+
+  .profile-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), transparent, var(--accent));
+    z-index: -1;
+  }
+
+  .profile-img-box {
+    width: 320px;
+    height: 380px;
+    border-radius: 26px;
+    background: var(--card);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+  }
+
+  .floating-card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    backdrop-filter: blur(10px);
+  }
+
+  .fc-1 {
+    bottom: -20px;
+    left: -60px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .fc-2 {
+    top: -20px;
+    right: -50px;
+    animation: float 4s ease-in-out infinite 2s;
+  }
+
+  .fc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .fc-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 10px 28px;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  nav a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 60px;
+    letter-spacing: -1px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #c8c5c0;
+  }
+
+  .about-text p + p { margin-top: 20px; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .stat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-desc {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 56px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -38px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 12px rgba(232,201,126,0.5);
+  }
+
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timeline-company {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .timeline-duties {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .timeline-duties li {
+    font-size: 14px;
+    color: #c0bdb8;
+    line-height: 1.6;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .timeline-duties li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(232,201,126,0.3);
+    transform: translateY(-4px);
+  }
+
+  .skill-card:hover::after { transform: scaleX(1); }
+
+  .skill-name {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .skill-bar-bg {
+    background: var(--bg2);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .skill-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: center;
+    transition: all 0.3s;
+  }
+
+  .edu-card:hover {
+    border-color: rgba(232,201,126,0.4);
+    transform: translateY(-4px);
+  }
+
+  .edu-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(232,201,126,0.1);
+    border: 1px solid rgba(232,201,126,0.3);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .edu-school {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  /* LANGUAGES */
+  .lang-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .lang-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .lang-badge:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .lang-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* REFERENCES */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .ref-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    transition: all 0.3s;
+  }
+
+  .ref-card:hover {
+    border-color: rgba(126,184,232,0.4);
+    transform: translateY(-4px);
+  }
+
+  .ref-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .ref-title {
+    font-size: 13px;
+    color: var(--accent2);
+    margin-bottom: 20px;
+  }
+
+  .ref-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ref-contact-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 32px 80px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .ref-grid { grid-template-columns: 1fr; }
+    nav { gap: 20px; padding: 10px 20px; }
+  }
+
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">✦ Available for Opportunities</div>
+    <h1 class="hero-name">
+      Ammar<br>Danial
+      <span>Zulkifli</span>
+    </h1>
+    <p class="hero-role">Customer Support Professional with a passion for delivering exceptional service and administrative excellence. Based in Shah Alam, Selangor.</p>
+
+    <div class="hero-contacts">
+      <a href="tel:014-7128870" class="contact-item">
+        <span class="contact-icon">📞</span>
+        014-7128870
+      </a>
+      <a href="mailto:danialammar927@gmail.com" class="contact-item">
+        <span class="contact-icon">✉️</span>
+        danialammar927@gmail.com
+      </a>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        Shah Alam, Selangor
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="mailto:danialammar927@gmail.com" class="btn btn-primary">Hire Me</a>
+      <a href="#experience" class="btn btn-ghost">View Work</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="profile-frame">
+      <div class="profile-img-box">🧑‍💼</div>
+
+      <div class="floating-card fc-1">
+        <div class="fc-label">Current Role</div>
+        <div class="fc-value">Customer Support</div>
+      </div>
+
+      <div class="floating-card fc-2">
+        <div class="fc-label">Since</div>
+        <div class="fc-value">April 2022</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About Me</div>
+  <h2 class="section-title">Who I Am</h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>An active person who is inspired by others to thrive and achieve a great career path. I continuously consume as much experience as I can — improving current skills while gaining new knowledge.</p>
+      <p>With a goal of becoming an important person in an organization, I'm eager to learn everything needed to achieve that goal in any organization that I join.</p>
+      <p>My background spans customer support, technical issue resolution, and administrative operations — giving me a well-rounded perspective on delivering results that matter.</p>
+    </div>
+
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-desc">Years of Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-desc">Industries Served</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5★</div>
+        <div class="stat-desc">Client Satisfaction Focus</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-desc">Languages Spoken</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">02 — Experience</div>
+  <h2 class="section-title">Work History</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">April 2022 — Present</div>
+      <div class="timeline-role">Customer Support Officer</div>
+      <div class="timeline-company">Nexuscorpgroup Sdn Bhd, HQ</div>
+      <ul class="timeline-duties">
+        <li>Addressing technical issues reported by users through various communication channels</li>
+        <li>Assisting in answering all enquiries through call, WhatsApp and email</li>
+        <li>Maintaining records of customer interactions with accuracy</li>
+        <li>Assisting in managing department's assets</li>
+        <li>Tracking and documenting issues, escalating complex problems to higher-level support teams and ensuring timely resolution</li>
+        <li>Providing service information to clients and following up to ensure satisfaction</li>
+        <li>Managing and updating company documents</li>
+        <li>Creating and updating tickets in a ticketing system to track progress of user issues and ensure proper documentation</li>
+        <li>Providing comprehensive administrative and organizational support to project teams</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--accent2); box-shadow: 0 0 12px rgba(126,184,232,0.5);"></div>
+      <div class="timeline-period" style="color: var(--accent);">January 2022 — March 2022</div>
+      <div class="timeline-role">F&B Operator</div>
+      <div class="timeline-company">i-City</div>
+      <ul class="timeline-duties">
+        <li>Greeting guests, taking orders, serving food and beverages, and addressing customer needs and concerns</li>
+        <li>Accurately taking orders using POS systems, handling payments and managing cash transactions</li>
+        <li>Assisting supervisor in managing consumer data for marketing purposes</li>
+        <li>Suggesting menu items, promoting special offers, and maximising sales opportunities</li>
+        <li>Monitoring inventory levels, reporting shortages, and assisting with receiving and storing deliveries</li>
+        <li>Addressing customer complaints, resolving issues and escalating problems when necessary</li>
+        <li>Making daily sales reports for documentation</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">03 — Skills</div>
+  <h2 class="section-title">What I Do Best</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-name">Management Skills</div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="70"></div></div>
+      <div class="skill-pct">70%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Language Skills</div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="90"></div></div>
+      <div class="skill-pct">90%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Time Management</div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="80"></div></div>
+      <div class="skill-pct">80%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Communication</div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="90"></div></div>
+      <div class="skill-pct">90%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Critical Thinking</div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="70"></div></div>
+      <div class="skill-pct">70%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Microsoft Office Tools</div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="70"></div></div>
+      <div class="skill-pct">70%</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">04 — Education</div>
+  <h2 class="section-title">Academic Background</h2>
+
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">Diploma of Office Management</div>
+      <div class="edu-school">Universiti Teknologi MARA (UiTM) Jengka, Pahang</div>
+      <div class="edu-year">2016 — 2019</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 48px;">
+    <div class="section-label" style="margin-bottom: 24px;">Languages</div>
+    <div class="lang-row">
+      <div class="lang-badge"><span class="lang-dot"></span> Malay (Native)</div>
+      <div class="lang-badge"><span class="lang-dot" style="background:var(--accent2)"></span> English (Proficient)</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- REFERENCES -->
+<section id="contact">
+  <div class="section-label">05 — References</div>
+  <h2 class="section-title">Professional References</h2>
+
+  <div class="ref-grid">
+    <div class="ref-card">
+      <div class="ref-name">Ts. Mohd Izran Saifuldin Ibrahim</div>
+      <div class="ref-title">Head of Support Service Department — Nexuscorpgroup</div>
+      <div class="ref-contact">
+        <div class="ref-contact-item">📞 010-6589869</div>
+        <div class="ref-contact-item">✉️ izran@nexuscorpgroup.com.my</div>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-name">Encik Azri Bin Samsudin</div>
+      <div class="ref-title">Manager of Support Service Department — Nexuscorpgroup</div>
+      <div class="ref-contact">
+        <div class="ref-contact-item">📞 019-2300582</div>
+        <div class="ref-contact-item">✉️ azri@nexuscorpgroup.com.my</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 80px; text-align: center;">
+    <p style="font-size:15px; color: var(--muted); margin-bottom: 24px;">Ready to connect? Let's talk.</p>
+    <a href="mailto:danialammar927@gmail.com" class="btn btn-primary" style="font-size:15px; padding: 16px 40px;">✉ danialammar927@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ammar Danial Bin Zulkifli — Portfolio</p>
+</footer>
+
+<script>
+  // Animate skill bars on scroll
+  const skillBars = document.querySelectorAll('.skill-bar-fill');
+  const timelineItems = document.querySelectorAll('.timeline-item');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        if (el.classList.contains('skill-bar-fill')) {
+          el.style.width = el.dataset.pct + '%';
+        }
+        if (el.classList.contains('timeline-item')) {
+          el.classList.add('visible');
+        }
+      }
+    });
+  }, { threshold: 0.2 });
+
+  skillBars.forEach(bar => observer.observe(bar));
+  timelineItems.forEach(item => observer.observe(item));
+</script>
+</body>
+</html>
